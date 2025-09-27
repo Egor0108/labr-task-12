@@ -2,29 +2,26 @@
 #include <cmath>
 using namespace std;
  int main () {
-    double a, b, c, t1, t2, D, D1, x1, x2, D2, x3, x4;
-    cout << "Выдите коэффиценты a, b, c: ";
-    cin >>a>>b>>c;
-    D=b*b-4*a*(c-2*a);
-    if (D>0) {t1=(-b-sqrt(D))/(2*a); t2=(-b+sqrt(D))/(2*a);}
-    else if (D==0) {t1=-b/(2*a);}
-    else if (D<0) {cout<< "Нет корней ";}
-    //x² - (t1/t2)x + 1 = 0
-    D1=t1*t1-4;
-    if (D1>0) {x1=(t1-sqrt(D1))/(2); x2=(t1+sqrt(D1))/(2); cout<<" "<<x1<<" "<<x2;}
-    else if (D1==0) {x1=(t1)/(2); cout<<"  "<<x1;}
+    double p, q, D, a , b, x, x1, x2, x3, d, e;
+    cout << "Введите чему равны коэфиценты p q: ";
+    cin >>p>>q;
+    D=pow(q/2,2)+pow(p/3,3);
+    if (D>0) {a=cbrt(-q/2+sqrt(D));
+b=cbrt(-q/2-sqrt(D));
+x=a+b;
+cout << "Корень равен: "<<x;}
+    else if (D==0) {a = cbrt(-q / 2.0);
+    x1=2*a;
+x2=-a;
+cout << "корни равны: "<<x1<<" "<<x2;}
+    else {d =sqrt(-pow(p/3,3));
+    e= acos(-q/(2*d));
+x1 = 2*cbrt(d)*cos(e/3);
+x2 = 2*cbrt(d)*cos((e+2*M_PI)/3.0);
+x3 = 2*cbrt(d)*cos((e+4*M_PI)/3.0);
+cout << " Корни равны: "<<x1<<" "<<x2<<" "<<x3;}
+return 0;
+    }
+
+
     
-    D2=t2*t2-4;
-    if (D1>0) {x3=(t2-sqrt(D2))/(2); x4=(t2+sqrt(D2))/(2); cout<<"  "<<x3<<"  "<<x4;}
-    else if (D2==0) {x3=(t2)/(2); cout<<"  "<<x3;}
-    
-    return 0;
- 
-}
-    
-
- 
-
-
-
-// ax^4 + bx^3 + cx^2 + bx + a = 0; 
